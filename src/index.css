@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-serif-display {
+    font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  }
+  .font-jasper {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  }
+  .font-lapis {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  .font-cormorant {
+    font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  }
+  .font-sans-clean {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .amber-glow {
+    filter: blur(80px);
+    background: radial-gradient(circle, rgba(185, 138, 70, 0.12) 0%, rgba(169, 176, 143, 0.08) 50%, transparent 70%);
+  }
+
+  .olive-glow {
+    filter: blur(90px);
+    background: radial-gradient(circle, rgba(169, 176, 143, 0.25) 0%, rgba(239, 232, 223, 0.1) 60%, transparent 80%);
+  }
+
+  .editorial-card {
+    background-color: #FFFDF9;
+    border: 1px solid #E3DDD3;
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px -5px rgba(27, 27, 27, 0.03);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .editorial-card-hover {
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .editorial-card-hover:hover {
+    border-color: #B98A46;
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px -10px rgba(27, 27, 27, 0.07);
+  }
+
+  .polaroid-shadow-light {
+    box-shadow: 0 15px 35px -5px rgba(27, 27, 27, 0.08), 0 0 15px rgba(185, 138, 70, 0.05);
+  }
+
+  /* 3D Card Flip Utilities */
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+}
+
+/* Custom Steam Animations */
+@keyframes steamRise1 {
+  0% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-40px) scaleX(1.4) scaleY(1.2);
+    opacity: 0.2;
+  }
+  100% {
+    transform: translateY(-90px) scaleX(2) scaleY(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes steamRise2 {
+  0% {
+    transform: translateY(0) scaleX(1) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.4;
+  }
+  60% {
+    transform: translateY(-55px) scaleX(1.6) rotate(6deg);
+    opacity: 0.18;
+  }
+  100% {
+    transform: translateY(-110px) scaleX(2.3) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translateY(-25px) translateX(12px);
+    opacity: 0.5;
+  }
+}
+
+@keyframes pulseWarm {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+.animate-steam-1 {
+  animation: steamRise1 4s ease-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steamRise2 5s ease-out infinite 1.8s;
+}
+
+.animate-particle {
+  animation: floatParticle 8s ease-in-out infinite;
+}
+
+.animate-pulse-warm {
+  animation: pulseWarm 7s ease-in-out infinite;
+}
+
+@keyframes steamPuff1 {
+  0% {
+    transform: translateY(0px) scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-22px) translateX(-6px) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes steamPuff2 {
+  0% {
+    transform: translateY(0px) scale(0.8);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-28px) translateX(2px) scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes steamPuff3 {
+  0% {
+    transform: translateY(0px) scale(0.5);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-20px) translateX(8px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-steamPuff1 {
+  animation: steamPuff1 0.9s ease-out forwards;
+}
+.animate-steamPuff2 {
+  animation: steamPuff2 1s ease-out forwards 0.05s;
+}
+.animate-steamPuff3 {
+  animation: steamPuff3 0.85s ease-out forwards 0.1s;
+}
+
+/* Click Espresso Surprise Animations */
+@keyframes espressoCupPopFloat {
+  0% {
+    transform: translate(-50%, -50%) scale(0) translateY(0px);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -50%) scale(1.08) translateY(-2px);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(1) translateY(0px);
+    opacity: 1;
+  }
+  65% {
+    transform: translate(-50%, -50%) scale(1) translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.92) translateY(-12px);
+    opacity: 0;
+  }
+}
+
+@keyframes espressoSteamRise {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  60% {
+    transform: translateY(-14px) translateX(-2px) scale(1.3);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-26px) translateX(3px) scale(1.8);
+    opacity: 0;
+  }
+}
+
+.animate-espressoCupPopFloat {
+  animation: espressoCupPopFloat 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.animate-espressoSteamRise1 {
+  animation: espressoSteamRise 1.2s ease-out forwards 0.15s;
+}
+
+.animate-espressoSteamRise2 {
+  animation: espressoSteamRise 1.4s ease-out forwards 0.2s;
+}
+
+.animate-espressoSteamRise3 {
+  animation: espressoSteamRise 1.1s ease-out forwards 0.25s;
+}
+
+/* Hide scrollbar for clean UI where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smooth custom scrollbar for light theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F3EA;
+}
+::-webkit-scrollbar-thumb {
+  background: #E3DDD3;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B98A46;
+}

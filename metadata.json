@@ -1,0 +1,6 @@
+{
+  "name": "Brew — Coffee & Sanctuary",
+  "description": "More than coffee. A place to pause. An immersive experience for handcrafted coffee, cozy spaces, and quiet moments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
