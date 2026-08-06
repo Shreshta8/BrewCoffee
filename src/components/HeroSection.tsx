@@ -16,15 +16,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const video2Ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const playVideos = () => {
-      if (video1Ref.current) {
-        video1Ref.current.play().catch(() => {});
+    [video1Ref.current, video2Ref.current].forEach((video) => {
+      if (!video) return;
+
+      video.load();
+
+      const playPromise = video.play();
+
+      if (playPromise !== undefined) {
+        playPromise.catch((err) => console.log(err));
       }
-      if (video2Ref.current) {
-        video2Ref.current.play().catch(() => {});
-      }
-    };
-    playVideos();
+    });
   }, []);
 
   return (
@@ -56,10 +58,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       </div>
 
       <div className="max-w-[1440px] mx-auto w-full px-6 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center z-10 my-auto pb-6">
-        
+
         {/* LEFT COLUMN (~35% on desktop): High-contrast Luxury Editorial Typography */}
         <div className="lg:col-span-4 flex flex-col items-start text-left space-y-5 lg:space-y-6 pr-0 lg:pr-2">
-          
+
           {/* Subtle Category Pill */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFE8DF] border border-[#E3DDD3] text-[#1B1B1B] text-[10px] sm:text-[11px] font-lapis font-medium uppercase tracking-[0.22em] shadow-2xs">
             <Sparkles className="w-3.5 h-3.5 text-[#B98A46]" />
@@ -99,17 +101,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* RIGHT COLUMN (~65% on desktop): Primary Visual Focus with Interlocked Dual Videos */}
         <div className="lg:col-span-8 relative w-full flex justify-center lg:justify-end items-center min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] pt-2 lg:pt-0">
-          
+
           {/* THE EDITORIAL ARCH (Behind Videos) - Soft Sage Accent subtle background frame */}
           <div className="absolute top-1/2 -translate-y-1/2 right-0 sm:right-4 w-[96%] sm:w-[92%] lg:w-[94%] h-[98%] sm:h-[100%] bg-gradient-to-b from-[#A9B08F]/12 via-[#A9B08F]/05 to-transparent rounded-t-[220px] sm:rounded-t-[300px] lg:rounded-t-[340px] border border-[#A9B08F]/15 pointer-events-none z-0 shadow-2xs opacity-80" />
 
           {/* Interlocked Video Frame Composition - Occupying 65% of the Hero */}
           <div className="relative w-full max-w-[700px] lg:max-w-[760px] h-full flex flex-col items-end z-10 my-auto pb-4 sm:pb-6">
-            
+
             {/* VIDEO ONE: French Press (Dominant Primary Landscape 16:9) */}
             <div className="relative w-full lg:w-[95%] aspect-[16/9] rounded-[28px] overflow-hidden border border-[#B98A46]/35 bg-[#FFFDF9] shadow-[0_25px_60px_rgba(27,27,27,0.08)] group transition-all duration-500 hover:scale-[1.01]">
               <video
                 ref={video1Ref}
+                src="/frenchpress.mp4"
                 autoPlay
                 muted
                 loop
@@ -117,9 +120,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 preload="auto"
                 className="absolute inset-0 w-full h-full object-cover"
               >
-                <source src="/frenchpress.mp4" type="video/mp4" />
+
               </video>
-              
+
               {/* Subtle Video Badge overlay */}
               <div className="absolute bottom-4 right-4 px-3.5 py-1 rounded-full bg-[#1B1B1B]/75 backdrop-blur-md text-[#FFFDF9] text-[9px] font-lapis uppercase tracking-[0.2em] font-medium border border-[#FFFDF9]/20">
                 French Press Ritual
@@ -130,6 +133,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="absolute -bottom-2 sm:-bottom-4 -left-2 sm:-left-6 lg:-left-10 w-[58%] sm:w-[52%] lg:w-[48%] aspect-[16/9] rounded-[24px] overflow-hidden border border-[#B98A46]/45 bg-[#FFFDF9] shadow-[0_30px_70px_rgba(27,27,27,0.18)] group transition-all duration-500 hover:scale-[1.02] z-20">
               <video
                 ref={video2Ref}
+                src="/pourover.mp4"
                 autoPlay
                 muted
                 loop
@@ -137,7 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 preload="auto"
                 className="absolute inset-0 w-full h-full object-cover"
               >
-                <source src="/pourover (1) (2) (1).mp4" type="video/mp4" />
+
               </video>
 
               {/* Subtle Video Badge overlay */}
